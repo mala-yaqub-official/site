@@ -28,13 +28,14 @@
         
         .btn-box { display: flex; flex-direction: column; gap: 15px; }
         .btn { padding: 18px; border-radius: 15px; border: none; font-weight: bold; cursor: pointer; transition: 0.3s; font-size: 18px; color: white; display: flex; align-items: center; justify-content: center; gap: 10px; position: relative; text-decoration: none; }
-        .btn-about { background: linear-gradient(135deg, #1a1a1a, #333); order: 1; color: #ffffff !important; }
-        .btn-quran { background: linear-gradient(135deg, #d4af37, #b8860b); order: 2; }
-        .btn-lessons { background: linear-gradient(135deg, #2d5a27, #4ca1af); order: 3; }
-        .btn-videos { background: linear-gradient(135deg, #1e4d6b, #3a7bd5); order: 4; }
-        .btn-azkar { background: linear-gradient(135deg, #8e44ad, #c39bd3); order: 5; }
-        .btn-namaz { background: linear-gradient(135deg, #008080, #2e8b57); order: 6; }
-        .btn-sunnah { background: linear-gradient(135deg, #8b5a2b, #c68b59); order: 7; }
+        .btn-names { background: linear-gradient(135deg, #0f4c5c, #2a9d8f); order: 1; }
+        .btn-about { background: linear-gradient(135deg, #1a1a1a, #333); order: 2; color: #ffffff !important; }
+        .btn-quran { background: linear-gradient(135deg, #d4af37, #b8860b); order: 3; }
+        .btn-lessons { background: linear-gradient(135deg, #2d5a27, #4ca1af); order: 4; }
+        .btn-videos { background: linear-gradient(135deg, #1e4d6b, #3a7bd5); order: 5; }
+        .btn-azkar { background: linear-gradient(135deg, #8e44ad, #c39bd3); order: 6; }
+        .btn-namaz { background: linear-gradient(135deg, #008080, #2e8b57); order: 7; }
+        .btn-sunnah { background: linear-gradient(135deg, #8b5a2b, #c68b59); order: 8; }
 
         .notif-dot-btn { position: absolute; top: 10px; left: 15px; width: 12px; height: 12px; background-color: #ff3b30; border-radius: 50%; border: 2px solid white; animation: pulse-red 1.5s infinite; }
         @keyframes pulse-red { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.7); } 70% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(255, 59, 48, 0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 59, 48, 0); } }
@@ -50,7 +51,7 @@
         .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; background: #000; }
         .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
         .audio-player { width: 100%; height: 45px; }
-        .search-field { width: 100%; padding: 15px; margin-bottom: 10px; border: 2px solid var(--border-color); border-radius: 15px; background: var(--card-bg); color: var(--text-color); }
+        .search-field { width: 100%; padding: 15px; margin-bottom: 10px; border: 2px solid var(--border-color); border-radius: 15px; background: var(--card-bg); color: var(--text-color); box-sizing: border-box; }
         .header-filter-btn { position: absolute; left: 15px; top: 15px; display: none; padding: 5px 12px; border-radius: 20px; cursor: pointer; border: 1px solid var(--border-color); z-index: 10; color: var(--text-color); background: var(--bg-color); align-items: center; gap: 5px; }
         .selected-info-name { color: #b8860b; font-size: 14px; font-weight: bold; margin-bottom: 15px; display: none; background: #fffcf0; padding: 5px 15px; border-radius: 10px; border: 1px dashed #d4af37; }
         .gradient-line { height: 3px; background: linear-gradient(to left, #d4af37, #2d5a27, #d4af37); border: 0; margin: 10px auto 15px auto; width: 60%; }
@@ -129,6 +130,7 @@
         </div>
 
         <div class="box btn-box">
+            <button class="btn btn-names" onclick="showPage('ناڤێن خودایێ مەزن', 'names')">ناڤێن خودایێ مەزن</button>
             <button class="btn btn-about" onclick="showAbout()">مەلا یەعقوب سندی کێیە؟</button>
             <button class="btn btn-quran" onclick="showPage('مەجلیسێ قورئانا پیرۆز', 'quran')">قورئانا پیرۆز</button>
             <button class="btn btn-lessons" onclick="openLessons()">
@@ -170,7 +172,7 @@
     </div>
 
     <script>
-        const LATEST_VIDEO_UID = "v78"; 
+        const LATEST_VIDEO_UID = "v92"; 
         const LATEST_LESSON_UID = "L18"; 
         
         window.onload = function() {
@@ -206,6 +208,108 @@
         let currentQariName = localStorage.getItem('qariName') || "ماهر المعيقلي";
         let lastScrollPos = 0;
         const surahs = ["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","یونس","هود","یوسف","الرعد","إبراهیم","الحجر","النحل","الإسراء","الكهف","مریم","طه","الأنبیاء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","یس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملک","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القیامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التکویر","الانفطار","المطففین","الانشقاق","البروج","الطارق","الأعلى","الغاشیة","الفجر","البلد","الشمس","اللیل","الضحى","الشرح","التین","العلق","القدر","البینة","الزلزلة","العادیات","القارعة","التكاثر","العصر","الهمزة","الفیل","قریش","الماعون","الکوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
+
+        const allahNamesData = [
+            { num: 1, name: "اللَّهُ", meaning: "خودایێ تاک و تنێ یێ حەقێ پەرستنێ بۆ هەین." },
+            { num: 2, name: "الرَّحْمَنُ", meaning: "خودان ڕەحمەتا گشتی بۆ هەمی دروستکرییان." },
+            { num: 3, name: "الرَّحِيمُ", meaning: "خودان ڕەحمەتا تایبەت بۆ باوەرداران." },
+            { num: 4, name: "الْمَلِكُ", meaning: "پاشا و خودانێ ڕەها یێ گەردوونێ." },
+            { num: 5, name: "الْقُدُوسُ", meaning: "پاک و بێگەرد ژ هەمی کێماسییان." },
+            { num: 6, name: "السَّلَامُ", meaning: "سەرچافێ ئاشتی و سەلامەتیێ." },
+            { num: 7, name: "الْمُؤْمِنُ", meaning: "ددەرێ باوەری و ئەناهیێ بۆ بەندەیان." },
+            { num: 8, name: "الْمُهَيْمِنُ", meaning: "چاڤدێر و پارێزەرێ هەمی تشتان." },
+            { num: 9, name: "الْعَزِيزُ", meaning: "یێ ب هێز، غالب و شکۆدار." },
+            { num: 10, name: "الْجَبَّارُ", meaning: "دەستهەڵاتدار و ڕاگرێ شکەستییان." },
+            { num: 11, name: "الْمُتَكَبِّرُ", meaning: "خودان مەزناهیا ڕەها." },
+            { num: 12, name: "الْخَالِقُ", meaning: "دروستکەرێ هەمی تشتان ژ نەبوونێ." },
+            { num: 13, name: "الْبَارِئُ", meaning: "پێکئێنەرێ تشتان ب بێ نموونە." },
+            { num: 14, name: "الْمُصَوِّرُ", meaning: "شێوەدەرێ دروستکرییان." },
+            { num: 15, name: "الْغَفَّارُ", meaning: "گەلەک لێبوردە ل گۆنەهێن بەندەیان." },
+            { num: 16, name: "الْقَهَّارُ", meaning: "یێ غالب و سەر دەستێ هەمیان." },
+            { num: 17, name: "الْوَهَّابُ", meaning: "بەخشندەیێ بێ بەرانبەر." },
+            { num: 18, name: "الرَّزَّاقُ", meaning: "دابینکەرێ ڕزق و خێرێ بۆ هەمیان." },
+            { num: 19, name: "الْفَتَّاحُ", meaning: "ڤەکەڤەرێ دەرگەهێن خێر و سەرکەفتنێ." },
+            { num: 20, name: "الْعَلِيمُ", meaning: "زانایێ ب هەمی نهێنی و ئاشکرایان." },
+            { num: 21, name: "الْقَابِضُ", meaning: "تەنگکەرێ ڕزق یان گیانی ب حکمت." },
+            { num: 22, name: "الْبَاسِطُ", meaning: "فراوانکەرێ ڕزق و دلۆڤانیێ." },
+            { num: 23, name: "الْخَافِضُ", meaning: "نزمکەرێ نەراستی خوازان." },
+            { num: 24, name: "الرَّافِعُ", meaning: "بلندکەرێ باوەرداران." },
+            { num: 25, name: "الْمُعِزُّ", meaning: "عزت و شکۆدەرێ بەندەیان." },
+            { num: 26, name: "الْمُذِلُّ", meaning: "سەرشۆڕکەرێ نەراستی خوازان." },
+            { num: 27, name: "السَّمِيعُ", meaning: "گوهلێبوویێ هەمی دەنگان." },
+            { num: 28, name: "الْبَصِيرُ", meaning: "بینایێ هەمی تشتان." },
+            { num: 29, name: "الْحَكَمُ", meaning: "دادوەرا ڕاستەقینە." },
+            { num: 30, name: "الْعَدْلُ", meaning: "یێ دادپەروەر و بێ زوولم." },
+            { num: 31, name: "اللَّطِيفُ", meaning: "دلۆڤانێ ب هوردی و نەرماتی." },
+            { num: 32, name: "الْخَبِيرُ", meaning: "هایدار و پشکنەرێ نهێنییان." },
+            { num: 33, name: "الْحَلِيمُ", meaning: "ئارام و بێ لەز لە سزای دا." },
+            { num: 34, name: "الْعَظِيمُ", meaning: "مەزن ب پلە و زات و سيفاتان." },
+            { num: 35, name: "الْغَفُورُ", meaning: "لێبوردەێ گۆنەهێن مەزن." },
+            { num: 36, name: "الشَّكُورُ", meaning: "پاداشتکەرێ کارێ کێم." },
+            { num: 37, name: "الْعَلِيُّ", meaning: "بلند و مەزن ب دەستهەڵاتێ." },
+            { num: 38, name: "الْكَبِيرُ", meaning: "مەزنتر لە هەمی تشتان." },
+            { num: 39, name: "الْحَفِيظُ", meaning: "پارێزەرێ گەردوونێ." },
+            { num: 40, name: "الْمُقِيتُ", meaning: "خودانکەر و دابینکەرێ خۆراکی." },
+            { num: 41, name: "الْحَسِيبُ", meaning: "تێرکەر و حیسابکەرێ بەندەیان." },
+            { num: 42, name: "الْجَلِيلُ", meaning: "خودان مەزناهی و هەیبەت." },
+            { num: 43, name: "الْكَرِيمُ", meaning: "بەخشندە و سخییێ مەزن." },
+            { num: 44, name: "الرَّقِيبُ", meaning: "چاڤدێرێ بەردەوام." },
+            { num: 45, name: "الْمُجِيبُ", meaning: "وەڵامدەرێ دوعایان." },
+            { num: 46, name: "الْوَاسِعُ", meaning: "بەرینێ زانین و دلۆڤانیێ." },
+            { num: 47, name: "الْحَكِيمُ", meaning: "خودان حیکمەت لە هەمی کاران." },
+            { num: 48, name: "الْوَدُودُ", meaning: "حەزکەر و ڤیان بۆ بەندەیان." },
+            { num: 49, name: "الْمَجِيدُ", meaning: "خودان شۆهرەت و بڵندیێ." },
+            { num: 50, name: "الْبَاعِثُ", meaning: "زنده کەرێ مریان بۆ ڕۆژا رابوونێ." },
+            { num: 51, name: "الشَّهِيدُ", meaning: "شاهید ل سەر هەمی تشتان." },
+            { num: 52, name: "الْحَقُّ", meaning: "ڕاستەقینەیێ بێ گۆمان." },
+            { num: 53, name: "الْوَكِيلُ", meaning: "پشتەڤان و کارڤەگرێ باوەرداران." },
+            { num: 54, name: "الْقَوِيُّ", meaning: "خودان هێزا ڕەها." },
+            { num: 55, name: "الْمَتِينُ", meaning: "سەخت و خودان هێزا پخشت." },
+            { num: 56, name: "الْوَلِيُّ", meaning: "سەرپەرشت و هاریکارێ باوەرداران." },
+            { num: 57, name: "الْحَمِيدُ", meaning: "شایستەی سوپاس و حەمدێ." },
+            { num: 58, name: "الْمُحْصِي", meaning: "زانایێ ب هەمی هژماران." },
+            { num: 59, name: "الْمُبْدِئُ", meaning: "دەستپێکەرێ دروستکرنا تشتان." },
+            { num: 60, name: "الْمُعِيدُ", meaning: "زڤرێنەرێ مرۆڤان بۆ ژیانێ پشت مرنێ." },
+            { num: 61, name: "الْمُحْيِي", meaning: "ژیانبەخشێ گیانلەبەران." },
+            { num: 62, name: "الْمُمِيتُ", meaning: "دەرکێشەرێ گیانی و مرینەر." },
+            { num: 63, name: "الْحَيُّ", meaning: "خودان ژیانا نەمر و بەردەوام." },
+            { num: 64, name: "الْقَيُّومُ", meaning: "ڕاگرێ هەمی گەردوونێ بێ پێدڤی." },
+            { num: 65, name: "الْوَاجِدُ", meaning: "خودان دەولەمەندی و سەروەت." },
+            { num: 66, name: "الْمَاجِدُ", meaning: "خودان کەرەم و شۆهەرەتا بلند." },
+            { num: 67, name: "الْوَاحِدُ", meaning: "ئێک لە زات و سيفاتان." },
+            { num: 68, name: "الْأَحَدُ", meaning: "تاک و ب تنێ." },
+            { num: 69, name: "الصَّمَدُ", meaning: "پەناگەها هەمیان و بێ پێدڤی." },
+            { num: 70, name: "الْقَادِرُ", meaning: "شیانکارێ هەمی کارەکی." },
+            { num: 71, name: "الْمُقْتَدِرُ", meaning: "خودان دەستهەڵاتا مەزن." },
+            { num: 72, name: "الْمُقَدِّمُ", meaning: "پێشخەرێ تشتان ب حکمت." },
+            { num: 73, name: "الْمُؤَخِّرُ", meaning: "پاشخەرێ تشتان ب حکمت." },
+            { num: 74, name: "الْأَوَّلُ", meaning: "بەر لە هەمی تشتان هەی." },
+            { num: 75, name: "الْآخِرُ", meaning: "پشتی هەمی تشتان دمینێت." },
+            { num: 76, name: "الظَّاهِرُ", meaning: "ئاشکرا ب نیشانێن خۆ." },
+            { num: 77, name: "الْبَاطِنُ", meaning: "نهێنی و ڤەشارتی لە چاڤان." },
+            { num: 78, name: "الْوَالِي", meaning: "ڕێڤەبەر و خودانێ گەردوونێ." },
+            { num: 79, name: "الْمُتَعَالِي", meaning: "بلندتر و پاکتر ژ دروستکرییان." },
+            { num: 80, name: "الْبَرُّ", meaning: "چاکەکار و دلۆڤانێ مەزن." },
+            { num: 81, name: "التَّوَّابُ", meaning: "پەژرانکەرێ توبەیێ." },
+            { num: 82, name: "الْمُنْتَقِمُ", meaning: "سزادەرێ ستەمکاران." },
+            { num: 83, name: "الْعَفُوُّ", meaning: "لێبوردەێ ژناڤبەرێ گۆنەهان." },
+            { num: 84, name: "الرَّؤُوفُ", meaning: "گەلەک دلۆڤان و نەرمدل." },
+            { num: 85, name: "مَالِكُ الْمُلْكِ", meaning: "خودانێ ڕەها یێ پاشایەتیێ." },
+            { num: 86, name: "ذُو الْجَلَالِ وَالْإِكْرَامِ", meaning: "خودان مەزناهی و کەرەمێ." },
+            { num: 87, name: "الْمُقْسِطُ", meaning: "دادپەروەر و ددەرێ مافان." },
+            { num: 88, name: "الْجَامِعُ", meaning: "کۆمکەرێ هەمیان لە ڕۆژا دووماهیێ." },
+            { num: 89, name: "الْغَنِيُّ", meaning: "دەولەمەندێ ب تنێ و بێ پێدڤی." },
+            { num: 90, name: "الْمُغْنِي", meaning: "تێرکەر و دەولەمەندکەرێ بەندەیان." },
+            { num: 91, name: "الْمَانِعُ", meaning: "ڕێگرێ زیانێ و تشتێن نەگونجای." },
+            { num: 92, name: "الضَّارُّ", meaning: "ددەرێ زیانێ ب حکمت (بۆ تاقیکرنێ)." },
+            { num: 93, name: "النَّافِعُ", meaning: "ددەرێ خێر و مفای." },
+            { num: 94, name: "النُّورُ", meaning: "ڕووناھیکەرێ گەردوونێ." },
+            { num: 95, name: "الْهَادِي", meaning: "ڕێبەرێ بەرەڤ ڕێکا ڕاست." },
+            { num: 96, name: "الْبَدِيعُ", meaning: "داهێنەرێ بێ پێشینە." },
+            { num: 97, name: "الْبَاقِي", meaning: "نەمر و مایەدارێ بەردەوام." },
+            { num: 98, name: "الْوَارِثُ", meaning: "مایەدارێ هەمی تشتان پشتی مرنێ." },
+            { num: 99, name: "الرَّشِيدُ", meaning: "ڕێبەرێ بەرەڤ کارێ دروست." }
+        ];
         
         const dataBank = {
             'videos': [ 
@@ -408,7 +512,7 @@
                 },
                 {
                     title: 'لڤاندنا نڤینان بەری نڤستنێ',
-                    desc: 'بەری بچییە د ناڤ نڤینان دا ب دەستێ خۆ نفینێن خو یان بەتەنیێ خو ب دەستێ خو ب لفینە سێ جارا و بێژە بسم الله',
+                    desc: 'بەری بچییە د ناڤ نڤینان دا ب دەستێ خۆ نڤینێن خۆ یان بەتەنیێ خۆ ب دەستێ خۆ بلڤینە سێ جاران و بێژە بسم الله',
                     hadith: '«إِذَا أَوَى أَحَدُكُمْ إِلَى فِرَاشِهِ فَلْيَأْخُذْ دَاخِلَةَ إِزَارِهِ فَلْيَنْفُضْ بِهَا فِرَاشَهُ وَلْيُسَمِّ اللَّهَ»',
                     source: 'ژێدەر: صحیح البخاری 6320 و صحیح مسلم 2714'
                 },
@@ -422,7 +526,7 @@
             'food_drink': [
                 {
                     title: 'ئالیستنا تبلان و پاقژکرنا ئامانێ خوارنێ',
-                    desc: 'پشتی خوارنێ بەری دەستێن خۆ بشوی تبلێن خۆ بمێژە و قاپێ خوارنێ پاقژ بکە چنکو بەرەکەت یا د دوماهیکا خوارنێ دا',
+                    desc: 'پشتی خوارنێ بەری دەستێن خۆ بشۆی تبلێن خۆ بمێژە و قاپێ خوارنێ پاقژ بکە چنکو بەرەکەت یا د دوماهیکا خوارنێ دا',
                     hadith: '«إِذَا أَكَلَ أَحَدُكُمْ طَعَامًا فَلَا يَمْسَحْ يَدَهُ حَتَّى يَلْعَقَهَا أَوْ يُلْعِقَهَا» وَأَمَرَ بِسَلْتِ الْقَصْعَةِ وَقَالَ: «إِنَّكُمْ لَا تَدْرُونَ فِي أَيِّ طَعَامِكُمُ الْبَرَكَةُ»',
                     source: 'ژێدەر: صحیح مسلم 2033'
                 },
@@ -527,10 +631,15 @@
         function showPage(title, cat, isRefresh = false) {
             if(!isRefresh) lastScrollPos = window.scrollY; sessionStorage.setItem('currentPage', cat); sessionStorage.setItem('currentTitle', title);
             document.getElementById('page-one').style.display = 'none'; document.getElementById('page-two').style.display = 'block';
-            document.getElementById('title-display').innerText = title; document.getElementById('searchInput').style.display = (cat==='azkar' || cat==='namaz' || cat==='sunnah') ? 'none' : 'block';
-            const drop = document.getElementById('filter-dropdown'); document.getElementById('filter-btn-wrapper').style.display = (cat === 'videos' || cat==='azkar' || cat==='namaz' || cat==='sunnah') ? 'none' : 'flex';
+            document.getElementById('title-display').innerText = title; 
+            document.getElementById('searchInput').value = '';
+            document.getElementById('searchInput').style.display = (cat==='azkar' || cat==='namaz' || cat==='sunnah') ? 'none' : 'block';
+            const drop = document.getElementById('filter-dropdown'); 
+            document.getElementById('filter-btn-wrapper').style.display = (cat === 'videos' || cat==='azkar' || cat==='namaz' || cat==='sunnah' || cat==='names') ? 'none' : 'flex';
             
-            if(cat==='quran') {
+            if(cat==='names') {
+                renderNames();
+            } else if(cat==='quran') {
                 document.getElementById('filter-btn-text').innerText = 'قورئانخوێن';
                 drop.innerHTML = `<div onclick="selectQari('https://server12.mp3quran.net/maher/', 'ماهر المعيقلي')">ماهر المعيقلي</div><div onclick="selectQari('https://server11.mp3quran.net/yasser/', 'ياسر الدوسري')">ياسر الدوسري</div><div onclick="selectQari('https://server8.mp3quran.net/lhdan/', 'محمد اللحيدان')">محمد اللحيدان</div><div onclick="selectQari('https://server8.mp3quran.net/afs/', 'مشاري العفاسي')">مشاري العفاسي</div><div onclick="selectQari('https://server11.mp3quran.net/sds/', 'عبدالرحمن السديس')">عبدالرحمن السديس</div><div onclick="selectQari('https://server7.mp3quran.net/s_gmd/', 'سعد الغامدي')">سعد الغامدي</div><div onclick="selectQari('https://server10.mp3quran.net/ajm/', 'أحمد العجمي')">أحمد العجمي</div>`;
                 renderQuran();
@@ -548,6 +657,21 @@
                 renderList('videos');
             }
             if(!isRefresh) window.scrollTo(0,0);
+        }
+
+        function renderNames() {
+            document.getElementById('display-selected-name').style.display = 'none';
+            document.getElementById('items-list').innerHTML = allahNamesData.map(item => `
+                <div class="list-item" style="cursor: default;">
+                    <div class="list-header">
+                        <div class="surah-num" style="background: #0f4c5c;">${item.num}</div>
+                        <div class="surah-name">
+                            <span style="font-size: 22px; color: var(--title-color);">${item.name}</span>
+                            <span style="font-size: 17px; font-weight: normal; color: var(--text-color); margin-top: 4px; line-height: 1.6;">${item.meaning}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
         }
 
         function renderQuran() { 
