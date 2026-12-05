@@ -34,6 +34,7 @@
         .btn-videos { background: linear-gradient(135deg, #1e4d6b, #3a7bd5); order: 4; }
         .btn-azkar { background: linear-gradient(135deg, #8e44ad, #c39bd3); order: 5; }
         .btn-namaz { background: linear-gradient(135deg, #008080, #2e8b57); order: 6; }
+        .btn-sunnah { background: linear-gradient(135deg, #8b5a2b, #c68b59); order: 7; }
 
         .notif-dot-btn { position: absolute; top: 10px; left: 15px; width: 12px; height: 12px; background-color: #ff3b30; border-radius: 50%; border: 2px solid white; animation: pulse-red 1.5s infinite; }
         @keyframes pulse-red { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.7); } 70% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(255, 59, 48, 0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 59, 48, 0); } }
@@ -70,9 +71,12 @@
         .azkar-tab { background: var(--bg-color); color: var(--text-color); padding: 8px 15px; border-radius: 12px; cursor: pointer; font-weight: bold; white-space: nowrap; border: 1px solid var(--border-color); }
         .azkar-tab.active { background: #8e44ad; color: white; }
         .namaz-tab.active { background: #008080; color: white; }
+        .sunnah-tab.active { background: #8b5a2b; color: white; }
         .azkar-item { background: var(--bg-color); border-right: 4px solid #8e44ad; padding: 15px; border-radius: 10px; margin-bottom: 12px; text-align: right; }
         .namaz-step-item { background: var(--bg-color); border-right: 4px solid #008080; padding: 15px; border-radius: 12px; margin-bottom: 15px; text-align: right; }
+        .sunnah-item { background: var(--bg-color); border-right: 4px solid #8b5a2b; padding: 15px; border-radius: 12px; margin-bottom: 15px; text-align: right; }
         .azkar-count-badge { display: inline-block; background: rgba(142, 68, 173, 0.1); color: #8e44ad; padding: 4px 12px; border-radius: 8px; font-size: 14px; font-weight: bold; margin-top: 8px; border: 1px solid rgba(142, 68, 173, 0.2); width: auto; max-width: max-content; }
+        .sunnah-source-badge { display: inline-block; background: rgba(139, 90, 43, 0.1); color: #8b5a2b; padding: 4px 12px; border-radius: 8px; font-size: 14px; font-weight: bold; margin-top: 10px; border: 1px solid rgba(139, 90, 43, 0.25); width: auto; max-width: max-content; }
         
         .quran-text-box { background: rgba(45, 90, 39, 0.05); border: 1px solid rgba(45, 90, 39, 0.2); border-radius: 10px; padding: 12px; margin: 10px 0; text-align: center; }
         .quran-arabic-text { font-family: 'Amiri', serif; font-size: 22px; color: var(--title-color); line-height: 2; margin: 0; direction: rtl; }
@@ -137,6 +141,7 @@
             </button>
             <button class="btn btn-azkar" onclick="showPage('ئەزکارێن ڕۆژانە', 'azkar')">ئەزکارێن ڕۆژانە</button>
             <button class="btn btn-namaz" onclick="showPage('فێرکارییا نڤێژان', 'namaz')">فێرکارییا نڤێژان</button>
+            <button class="btn btn-sunnah" onclick="showPage('هندەک سونەتێن ژبیرکری', 'sunnah')">هندەک سونەتێن ژبیرکری</button>
         </div>
 
         <div class="box">
@@ -147,13 +152,6 @@
                 <button type="submit" class="submit-btn">فڕێکرنا پێشنیارێ</button>
             </form>
             <div class="footer-text">صَدَقَةٌ جَارِيَةٌ</div>
-            <div
-                <div
-                <div
-
-                
-<div
-
             <div class="footer-contact"> ئەدمین: <a href="tel:07503563502">07503563502</a>
             </div>
         </div>
@@ -211,21 +209,19 @@
         
         const dataBank = {
             'videos': [ 
-                
-
                 { uid: 'v92', name: 'گوتارا ئەینیێ: سەرکەفتنا راستەقینە ل کیڤەیە؟ د ناڤبەرا دونیا و ئاخرەتێ دا', id: 'KfqT2_xfLF4' },
                 { uid: 'v91', name: 'گوتارا ئەینیێ: گوتارەک ل دۆر هەستێ نەتەوایەتی و گرنگییا وێ د جڤاکیدا', id: 'zNiYcuyeeC8' },
                 { uid: 'v90', name: 'گوتارا ئەینیێ: عصر التفاهة', id: 'GePYnu-5oSY' },
                 { uid: 'v89', name: 'گوتارا ئەینیێ: ڕێکا ڕاست یا پشت بەستنێ ب تنێ ب خودێ ڤە گرێدان', id: 'Hpoh07LNIPU' },
                 { uid: 'v88', name: 'گوتارا ئەینیێ: راستییا سحرێ و زیانێن وێ ل سەر جڤاکی', id: 'u082maxjmcw' },
                 { uid: 'v87', name: 'گوتارا ئەینیێ: ژ نیشانێن قیامەتێ زۆرتربوونا کوشتنێ و بڵاڤبوونا وێ یە', id: 'rTRvR36fKK4' },
-{ uid: 'v86', name: 'فەضلێ روژا ئەینیێ و ئەحکام و ئادابین وێ', id: 'QAgA2MK32wA' },
-{ uid: 'v85', name: 'دادپەروەریا خودێ دووماهیا شەرمزارکەر بو خودانین کریارێن خراپ  یا هەی ', id: 'DnfOZDHue9Q' },                
-{ uid: 'v84', name: 'مەترسیێن فتنا مالی و راگرتنا کەلوپەلا ل سەر جڤاکی', id: 'li3jnzQfE90' },
+                { uid: 'v86', name: 'فەضلێ روژا ئەینیێ و ئەحکام و ئادابین وێ', id: 'QAgA2MK32wA' },
+                { uid: 'v85', name: 'دادپەروەریا خودێ دووماهیا شەرمزارکەر بو خودانین کریارێن خراپ  یا هەی ', id: 'DnfOZDHue9Q' },                
+                { uid: 'v84', name: 'مەترسیێن فتنا مالی و راگرتنا کەلوپەلا ل سەر جڤاکی', id: 'li3jnzQfE90' },
                 { uid: 'v83', name:'مروڤ دتەرازویایا ئیسلامێ دا هەلسەنگاندنا دروست بو کەساییەتیا مروڤی', id: 'FO7i-Ch-d7w' },
                 { uid: 'v82', name: ' ئاموژگاریێن زێرین یێن ماموستای بو قوتابیێن قوتابخانێ ', id: 'X-7tAvJAF4Y' },
                 { uid: 'v81', name: 'گۆتارا ئەینیێ:رووناهیا زانستی و ڕۆلێ قوتابخانێ د ئاڤاکرنا جڤاکەکێ موسلمان دا', id: 'H-JY9ntBYYg' },
- { uid:'v80', name:'گۆتارا ئەینیێ: دنیایێ دا بەرێ خوە بدە بن خوەدا نە سەر خوە دا', id:'1dtrTq_YJg8' },
+                { uid:'v80', name:'گۆتارا ئەینیێ: دنیایێ دا بەرێ خوە بدە بن خوەدا نە سەر خوە دا', id:'1dtrTq_YJg8' },
                 { uid:'v79', name:'گۆتارا ئەینیێ: ئەنجامێن ڕەقبوونا دلی', id:'hdm6iUgLO5Y' },
                 { uid:'v78', name:'گۆتارا ئەینیێ: مەترسییا نەزانینێ دديني دا', id:'1YMQ-aBva5M' },
                 { uid:'v77', name:'گوتارا ئەینیێ: قياس دناف بەرا حەژێ كرنا مە و ئويا صحابيان بۆ پێغەمبەری ﷺ', id:'oqFUQJGvomc' },
@@ -328,7 +324,7 @@
 
         const azkarData = {
             'morning': [
-                { text: "أَعُوذُ بِاللهِ مِنْ الشَّيْطَانِ الرَّجِيمِ\n«اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ».", info: "ئێک جار دهێتە خویندن" },
+                { text: "أَعُوذُ بِاللهِ مِنْ الشَّيْطَانِ الرَّجِيمِ\n«اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ».", info: "ئێک جار دهێتە خویندن" },
                 { text: "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ\n«قُلْ هُوَ اللَّهُ أَحَدٌ * اللَّهُ الصَّمَدُ * لَمْ يَلِدْ وَلَمْ يُولَدْ * وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ».", info: "سێ جاران دهێتە خویندن" },
                 { text: "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ\n«قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ * مِن شَرِّ مَا خَلَقَ * وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ * وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ * وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ».", info: "سێ جاران دهێتە خویندن" },
                 { text: "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ\n«قُلْ أَعُوذُ بِرَبِّ النَّاسِ * مَلِكِ النَّاسِ * إِلَهِ النَّاسِ * مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ * الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ * مِنَ الْجِنَّةِ وَالنَّاسِ».", info: "سێ جاران دهێتە خویندن" },
@@ -402,6 +398,121 @@
             ]
         };
 
+        const sunnahData = {
+            'sleep_wake': [
+                {
+                    title: 'سڤکرن و ڤەلالینا دەم و چاڤان دەمێ ژخەو رابونێ',
+                    desc: 'دەمێ تو ژ خەو ڕادبی ب دەستێن خۆ خەوێ ژ چاڤ و ڕویێ خۆ ڤەمالە دا خەو ژ تە بچیت',
+                    hadith: '«فَاسْتَيْقَظَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ فَجَلَسَ يَمْسَحُ النَّوْمَ عَنْ وَجْهِهِ بِيَدِهِ»',
+                    source: 'ژێدەر: صحیح البخاری 183 و صحیح مسلم 763'
+                },
+                {
+                    title: 'لڤاندنا نڤینان بەری نڤستنێ',
+                    desc: 'بەری بچییە د ناڤ نڤینان دا ب دەستێ خۆ نفینێن خو یان بەتەنیێ خو ب دەستێ خو ب لفینە سێ جارا و بێژە بسم الله',
+                    hadith: '«إِذَا أَوَى أَحَدُكُمْ إِلَى فِرَاشِهِ فَلْيَأْخُذْ دَاخِلَةَ إِزَارِهِ فَلْيَنْفُضْ بِهَا فِرَاشَهُ وَلْيُسَمِّ اللَّهَ»',
+                    source: 'ژێدەر: صحیح البخاری 6320 و صحیح مسلم 2714'
+                },
+                {
+                    title: 'نڤستن ل سەر دەستنڤێژێ و ل سەر ڕەخێ ڕاستێ',
+                    desc: 'بەری بنڤی دەستنڤێژەکێ بگرە و خۆ ل سەر تەنشتا ڕاستێ درێژ بکە',
+                    hadith: '«إِذَا أَتَيْتَ مَضْجَعَكَ فَتَوَضَّأْ وُضُوءَكَ لِلصَّلَاةِ ثُمَّ اضْطَجِعْ عَلَى شِقِّكَ الْأَيْمَنِ»',
+                    source: 'ژێدەر: صحیح البخاری 247 و صحیح مسلم 2710'
+                }
+            ],
+            'food_drink': [
+                {
+                    title: 'ئالیستنا تبلان و پاقژکرنا ئامانێ خوارنێ',
+                    desc: 'پشتی خوارنێ بەری دەستێن خۆ بشوی تبلێن خۆ بمێژە و قاپێ خوارنێ پاقژ بکە چنکو بەرەکەت یا د دوماهیکا خوارنێ دا',
+                    hadith: '«إِذَا أَكَلَ أَحَدُكُمْ طَعَامًا فَلَا يَمْسَحْ يَدَهُ حَتَّى يَلْعَقَهَا أَوْ يُلْعِقَهَا» وَأَمَرَ بِسَلْتِ الْقَصْعَةِ وَقَالَ: «إِنَّكُمْ لَا تَدْرُونَ فِي أَيِّ طَعَامِكُمُ الْبَرَكَةُ»',
+                    source: 'ژێدەر: صحیح مسلم 2033'
+                },
+                {
+                    title: 'ڕاکرنا پارچە خوارنا دکەڤیتە عەردی',
+                    desc: 'ئەگەر پارچە نانەک یان خوارنەک ژ دەستێ تە کەفتە عەردی ڕاکە و پاقژ بکە و بخۆ و نەهێلە بۆ شەیتانی',
+                    hadith: '«إِذَا سَقَطَتْ لُقْمَةُ أَحَدِكُمْ فَلْيَأْخُذْهَا فَلْيُمِطْ مَا كَانَ بِهَا مِنْ أَذًى وَلْيَأْكُلْهَا وَلَا يَدَعْهَا لِلشَّيْطَانِ»',
+                    source: 'ژێدەر: صحیح مسلم 2033'
+                },
+                {
+                    title: 'پف نەکرن د ناڤ خوارن و چایا گەرم دا',
+                    desc: 'دەمێ چای یان ئاڤ یا گەرم بیت پف نەکەیێ دا سار ببیت بەلکو ل هیڤیێ بە هەتا ب خۆ سار دبیت',
+                    hadith: '«نَهَى رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ أَنْ يُتَنَفَّسَ فِي الْإِنَاءِ أَوْ يُنْفَخَ فِيهِ»',
+                    source: 'ژێدەر: سنن الترمذي 1888 و سنن أبي داود 3728'
+                },
+                {
+                    title: 'ڤەخوارنا ئاڤێ ب سێ جاران و ب ڕوینشتی',
+                    desc: 'دەمێ ئاڤێ ڤەدخۆی ڕوینە خارێ و ب سێ قۆناغان ڤەخۆ و د ناڤبەرا هەر جارەکێ دا هەناسەکێ ل دەرڤەی گلاسی بکێشە',
+                    hadith: '«كَانَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَتَنَفَّسُ فِي الشَّرَابِ ثَلَاثًا وَيَقُولُ إِنَّهُ أَرْوَى وَأَبْرَأُ وَأَمْرَأُ»',
+                    source: 'ژێدەر: صحیح مسلم 2028'
+                }
+            ],
+            'clothes_grooming': [
+                {
+                    title: 'پێڵاڤ کرنە پێ ب ڕاستێ و ئێخستن ب چەپێ',
+                    desc: 'دەمێ سۆل و پێڵاڤان دکەیە پێ خۆ هەردەم ب پێیێ ڕاستێ دەستپێبکە و دەمێ ژ پێ خۆ دئێخی ب پێیێ چەپێ دەستپێبکە',
+                    hadith: '«إِذَا انْتَعَلَ أَحَدُكُمْ فَلْيَبْدَأْ بِالْيُمْنَى وَإِذَا خَلَعَ فَلْيَبْدَأْ بِالشِّمَالِ»',
+                    source: 'ژێدەر: صحیح البخاری 5856 و صحیح مسلم 2097'
+                },
+                {
+                    title: 'نەگەڕیان ب تاکە پێڵاڤەکێ',
+                    desc: 'چ جاران ب تاکە سۆلەکێ یان پێڵاڤەکێ نەگەڕە یان هەردووکان بکە پێ خۆ یان هەردووکان ژ پێ خۆ بێخە',
+                    hadith: '«لَا يَمْشِي أَحَدُكُمْ فِي نَعْلٍ وَاحِدَةٍ لِيُنْعِلْهُمَا جَمِيعًا أَوْ لِيَخْلَعْهُمَا جَمِيعًا»',
+                    source: 'ژێدەر: صحیح البخاری 5855 و صحیح مسلم 2097'
+                },
+                {
+                    title: 'پێشخستنا دەستێ ڕاستێ د کارێن پاقژ دا',
+                    desc: 'دەمێ جلكی دکەیە بەر خۆ یان پرچا خۆ شەهـ دکەی یان دەستنڤێژێ دگری هەردەم ب لایێ ڕاستێ دەستپێبکە',
+                    hadith: '«كَانَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يُعْجِبُهُ التَّيَمُّنُ فِي تَنَعُّلِهِ وَتَرَجُّلِهِ وَطُهُورِهِ وَفِي شَأْنِهِ كُلِّهِ»',
+                    source: 'ژێدەر: صحیح البخاری 168 و صحیح مسلم 268'
+                }
+            ],
+            'home_people': [
+                {
+                    title: 'سەلام کرن دەمێ چوونا ژوور بۆ مال',
+                    desc: 'دەمێ دچیە د خانی ڤە سەلامێ بکە خۆ ئەگەر چ کەس د مال دا نەبن ژی دا بەرەکەت بێته د ناڤ مالا تە دا',
+                    hadith: '«يَا بُنَيَّ إِذَا دَخَلْتَ عَلَى أَهْلِكَ فَسَلِّمْ يَكُنْ بَرَكَةً عَلَيْكَ وَعَلَى أَهْلِ بَيْتِكَ»',
+                    source: 'ژێدەر: سنن الترمذي 2698'
+                },
+                {
+                    title: 'گۆتنا حەژێکرنێ بۆ هەڤالان',
+                    desc: 'ئەگەر تە حەز ژ هەڤالەکێ خۆ کر ژ پێخەمەت خودێ پێ بێژە ئەز حەز ژ تە دکەم د ڕێکا خودێ دا',
+                    hadith: '«إِذَا أَحَبَّ الرَّجُلُ أَخَاهُ فَلْيُخْبِرْهُ أَنَّهُ يُحِبُّهُ»',
+                    source: 'ژێدەر: سنن أبي داود 5124 و سنن الترمذي 2392'
+                },
+                {
+                    title: 'گرنژین د ڕویێ خەلکی دا',
+                    desc: 'هەردەم دەمێ دگەهیە کەسەکی د ڕویێ وی دا بگرنژە چنکو خێرەکا مەزنە',
+                    hadith: '«تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ»',
+                    source: 'ژێدەر: سنن الترمذي 1956'
+                },
+                {
+                    title: 'تەماشەکرنا وی کەسێ دگەل تە دئاخڤیت',
+                    desc: 'دەمێ ئێک دگەل تە دئاخڤیت ب هەمی لەش و ڕویێ خۆ ڤە لێ بزڤڕە و گوهێ خۆ بدێ',
+                    hadith: '«كَانَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ إِذَا حَدَّثَهُ الرَّجُلُ لَمْ يَصْرِفْ عَنْهُ وَجْهَهُ حَتَّى يَكُونَ هُوَ الَّذِي يَنْصَرِفُ»',
+                    source: 'ژێدەر: سنن الترمذي 2490'
+                }
+            ],
+            'going_out': [
+                {
+                    title: 'ڕاکرنا تشتێ زیانبەخش ژ ڕێکا خەلکی',
+                    desc: 'ئەگەر تە د ڕێکێ دا بەڕەک یان دارەک یان تشتەکێ زیانبەخش دیت کو ڕێک ل خەلکی گرتبیت ڕاکە و بدە لایەکی',
+                    hadith: '«لَقَدْ رَأَيْتُ رَجُلًا يَتَقَلَّبُ فِي الْجَنَّةِ فِي شَجَرَةٍ قَطَعَهَا مِنْ ظَهْرِ الطَّرِيقِ كَانَتْ تُؤْذِي النَّاسَ»',
+                    source: 'ژێدەر: صحیح مسلم 1914'
+                },
+                {
+                    title: 'گۆتنا ناڤێ خودێ دەمێ گرتنا دەرگەهی و ڤەمراندنا چرای',
+                    desc: 'بەری دەرگەهی بگری یان چراکی ڤەمرینی یان ئامانەکی بنخێڤی بێژە بسم الله دا شەیتان نەشێت ڤەکەت',
+                    hadith: '«أَغْلِقُوا الْأَبْوَابَ وَاذْكُرُوا اسْمَ اللَّهِ فَإِنَّ الشَّيْطَانَ لَا يَفْتَحُ بَابًا أُغْلِقَ»',
+                    source: 'ژێدەر: صحیح البخاری 5623 و صحیح مسلم 2012'
+                },
+                {
+                    title: 'جوابدانا بانگی دەمێ بانگ ددەت',
+                    desc: 'دەمێ گوهێ تە ل بانگی دبیت هەر چاوا بانگبێژ دبێژیت تو ژی دگەل دوبارە بکە ب تنێ دەمێ دبێژیت حی علی الصلاة و حی علی الفلاح تو بێژە لا حول ولا قوة الا بالله',
+                    hadith: '«إِذَا سَمِعْتُمُ النِّدَاءَ فَقُولُوا مِثْلَ مَا يَقُولُ الْمُؤَذِّنُ»',
+                    source: 'ژێدەر: صحیح البخاری 611 و صحیح مسلم 383'
+                }
+            ]
+        };
+
         function showAbout(isRefresh = false) {
             if(!isRefresh) lastScrollPos = window.scrollY; sessionStorage.setItem('currentPage', 'about');
             document.getElementById('page-one').style.display = 'none'; document.getElementById('page-two').style.display = 'block';
@@ -416,8 +527,8 @@
         function showPage(title, cat, isRefresh = false) {
             if(!isRefresh) lastScrollPos = window.scrollY; sessionStorage.setItem('currentPage', cat); sessionStorage.setItem('currentTitle', title);
             document.getElementById('page-one').style.display = 'none'; document.getElementById('page-two').style.display = 'block';
-            document.getElementById('title-display').innerText = title; document.getElementById('searchInput').style.display = (cat==='azkar' || cat==='namaz') ? 'none' : 'block';
-            const drop = document.getElementById('filter-dropdown'); document.getElementById('filter-btn-wrapper').style.display = (cat === 'videos' || cat==='azkar' || cat==='namaz') ? 'none' : 'flex';
+            document.getElementById('title-display').innerText = title; document.getElementById('searchInput').style.display = (cat==='azkar' || cat==='namaz' || cat==='sunnah') ? 'none' : 'block';
+            const drop = document.getElementById('filter-dropdown'); document.getElementById('filter-btn-wrapper').style.display = (cat === 'videos' || cat==='azkar' || cat==='namaz' || cat==='sunnah') ? 'none' : 'flex';
             
             if(cat==='quran') {
                 document.getElementById('filter-btn-text').innerText = 'قورئانخوێن';
@@ -431,6 +542,8 @@
                 renderAzkar();
             } else if(cat==='namaz') {
                 renderNamaz();
+            } else if(cat==='sunnah') {
+                renderSunnah();
             } else {
                 renderList('videos');
             }
@@ -495,6 +608,22 @@
             loadNamazItems('subh');
         }
 
+        function renderSunnah() {
+            document.getElementById('display-selected-name').style.display = 'none';
+            let html = `
+                <div class="azkar-category">
+                    <div class="azkar-tab sunnah-tab active" onclick="switchSunnahTab(event, 'sleep_wake')">نڤستن و رابوون</div>
+                    <div class="azkar-tab sunnah-tab" onclick="switchSunnahTab(event, 'food_drink')">خوارن و ڤەخوارن</div>
+                    <div class="azkar-tab sunnah-tab" onclick="switchSunnahTab(event, 'clothes_grooming')">جلك و خۆ جوانکرن</div>
+                    <div class="azkar-tab sunnah-tab" onclick="switchSunnahTab(event, 'home_people')">مال و دگەل خەلکی</div>
+                    <div class="azkar-tab sunnah-tab" onclick="switchSunnahTab(event, 'going_out')">دەرکەفتن و ڕێڤەچوون</div>
+                </div>
+                <div id="sunnah-content-area"></div>
+            `;
+            document.getElementById('items-list').innerHTML = html;
+            loadSunnahItems('sleep_wake');
+        }
+
         function switchAzkarTab(e, type) {
             document.querySelectorAll('.azkar-tab').forEach(t => t.classList.remove('active'));
             e.target.classList.add('active');
@@ -505,6 +634,12 @@
             document.querySelectorAll('.namaz-tab').forEach(t => t.classList.remove('active'));
             e.target.classList.add('active');
             loadNamazItems(type);
+        }
+
+        function switchSunnahTab(e, type) {
+            document.querySelectorAll('.sunnah-tab').forEach(t => t.classList.remove('active'));
+            e.target.classList.add('active');
+            loadSunnahItems(type);
         }
 
         function loadAzkarItems(type) {
@@ -527,6 +662,19 @@
                 </div>
             `).join('');
             document.getElementById('namaz-content-area').innerHTML = html;
+        }
+
+        function loadSunnahItems(type) {
+            let items = sunnahData[type];
+            let html = items.map(item => `
+                <div class="sunnah-item">
+                    <h3 style="margin: 0 0 8px 0; font-family:'Amiri', serif; font-size:22px; color: var(--title-color);">${item.title}</h3>
+                    <p style="margin: 0 0 10px 0; font-size:18px; line-height:1.7; font-family:'Amiri', serif; direction: rtl; text-align: right;">${item.desc}</p>
+                    <p style="margin: 0; font-size:20px; line-height:1.8; font-family:'Amiri', serif; direction: rtl; text-align: right;">${item.hadith}</p>
+                    <div style="text-align: left;"><span class="sunnah-source-badge">${item.source}</span></div>
+                </div>
+            `).join('');
+            document.getElementById('sunnah-content-area').innerHTML = html;
         }
 
         function handleVideo(uid, id, idx, cat) { 
