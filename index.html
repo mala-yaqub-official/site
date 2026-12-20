@@ -1,3 +1,8 @@
+لێبورینێ دخازم برا، د وێنەی دا دیارە کو کێشە نە د ناڤ کۆدێ من دا یە، بەلکو ل دەمێ هەڵبژارتنا کۆدی د چاتێ دا تو هەمی بەرسڤێ دگەل کۆدی کۆپی دکەی (یان ل سەر پەڕەی د CodePen دا کۆپی دکەی).
+بۆ وێ کو بێ هیچ کێشەیەکێ کۆدی وەرگری:
+ * بتنێ ب پەنجەیێ خۆ ل سەر کۆدێ خوارێ (د ناڤ index.html دا) بگرە و Copy بکە، بێی تێکستێ پێش یان پشتی وێ.
+ * د CodePen دا (ب تایبەت د مۆبایلێ دا) بزانە کا تابا HTML چالاکە یان index.html یێ خۆ یێ مالپەڕی یە — ل وێنەی دا دیارە کو تە index.html یێ Marshmallow Catch ڤەکری یە.
+ * هەمی تشتێ د ناڤ وێ تابێ دا هەی ژێ ببە، پاشی Paste بکە.
 <!DOCTYPE html>  
 <html lang="ku" dir="rtl">
 <head>
@@ -10,6 +15,10 @@
     <meta name="author" content="مەلا یەعقوب سندی">
 
     <link rel="icon" type="image/jpg" href="https://i.ibb.co/NnF0vY97/1739285834946.jpg">
+    <link rel="apple-touch-icon" href="https://i.ibb.co/NnF0vY97/1739285834946.jpg">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="مەلا یەعقوب سندی">
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
     <style>
         :root { --bg-color: #f0f4f8; --card-bg: white; --text-color: #444; --title-color: #2d5a27; --border-color: #e1e8ed; --eid-text: #b8860b; }
@@ -36,6 +45,7 @@
         .btn-azkar { background: linear-gradient(135deg, #8e44ad, #c39bd3); order: 6; }
         .btn-namaz { background: linear-gradient(135deg, #008080, #2e8b57); order: 7; }
         .btn-sunnah { background: linear-gradient(135deg, #8b5a2b, #c68b59); order: 8; }
+        .btn-qa { background: linear-gradient(135deg, #3b5998, #1f3a68); order: 9; }
 
         .notif-dot-btn { position: absolute; top: 10px; left: 15px; width: 12px; height: 12px; background-color: #ff3b30; border-radius: 50%; border: 2px solid white; animation: pulse-red 1.5s infinite; }
         @keyframes pulse-red { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.7); } 70% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(255, 59, 48, 0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 59, 48, 0); } }
@@ -46,6 +56,24 @@
         .surah-num { background: #2d5a27; color: white; width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; flex-shrink: 0; }
         .surah-name { font-family: 'Amiri', serif; font-size: 18px; font-weight: 700; color: var(--text-color); flex-grow: 1; display: flex; flex-direction: column; }
         .teacher-name { font-size: 12px; color: #888; font-weight: normal; margin-top: 2px; }
+
+        .chat-box { background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; max-height: 420px; overflow-y: auto; text-align: right; }
+        .chat-thread { display: flex; flex-direction: column; gap: 8px; padding-bottom: 10px; border-bottom: 1px dashed var(--border-color); }
+        .chat-thread:last-child { border-bottom: none; padding-bottom: 0; }
+        .chat-msg { max-width: 86%; padding: 11px 14px; border-radius: 14px; font-family: 'Amiri', serif; font-size: 18px; line-height: 1.7; word-break: break-word; animation: msgPop 0.25s ease-out; }
+        @keyframes msgPop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        .chat-user { align-self: flex-start; background: #3b5998; color: #fff; border-bottom-right-radius: 4px; cursor: pointer; }
+        .chat-meta { display: flex; align-items: center; justify-content: flex-end; gap: 5px; margin-top: 4px; font-size: 12px; opacity: 0.9; font-family: 'Noto Sans Arabic', sans-serif; }
+        .msg-tick { color: #d0d8e8; font-weight: bold; }
+        .msg-tick.seen { color: #4fc3f7; }
+        .chat-bot { align-self: flex-end; background: var(--card-bg); color: var(--text-color); border: 1px solid var(--border-color); border-bottom-left-radius: 4px; }
+        .chat-bot a { color: var(--title-color); font-weight: bold; text-decoration: none; word-break: break-all; }
+        .typing-dots { display: inline-flex; gap: 4px; align-items: center; margin-right: 6px; }
+        .typing-dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--title-color); animation: typingBounce 1s infinite; }
+        .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typingBounce { 0%, 80%, 100% { transform: translateY(0); opacity: 0.4; } 40% { transform: translateY(-4px); opacity: 1; } }
+        .chat-link-btn { display: inline-block; margin-top: 8px; background: #3b5998; color: #fff !important; padding: 7px 14px; border-radius: 10px; font-size: 15px; font-family: 'Noto Sans Arabic', sans-serif; cursor: pointer; border: none; }
         
         .video-container, .audio-container { width: calc(100% + 36px); margin: 10px -18px -12px -18px; display: none; }
         .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; background: #000; }
@@ -144,9 +172,10 @@
             <button class="btn btn-azkar" onclick="showPage('ئەزکارێن ڕۆژانە', 'azkar')">ئەزکارێن ڕۆژانە</button>
             <button class="btn btn-namaz" onclick="showPage('فێرکارییا نڤێژان', 'namaz')">فێرکارییا نڤێژان</button>
             <button class="btn btn-sunnah" onclick="showPage('هندەک سونەتێن ژبیرکری', 'sunnah')">هندەک سونەتێن ژبیرکری</button>
+            <button class="btn btn-qa" onclick="showPage('پرسیار و بەرسڤ', 'qa')">پرسیار و بەرسڤ</button>
         </div>
 
-        <div class="box">
+        <div class="box" id="suggestions-box">
             <span class="section-title" style="font-size: 20px;">پێشنیار و ئاریشە</span>
             <p style="font-size: 14px; color: #888; margin-top: -5px;">تێبینی: دێ پێشنیارا تە بێ بەرسڤدان هێتە وەرگرتن</p>
             <form action="https://formspree.io/f/xbddrvgr" method="POST">
@@ -172,7 +201,7 @@
     </div>
 
     <script>
-        const LATEST_VIDEO_UID = "v92"; 
+        const LATEST_VIDEO_UID = "v94"; 
         const LATEST_LESSON_UID = "L18"; 
         
         window.onload = function() {
@@ -187,6 +216,70 @@
             if(savedPage === 'about') showAbout(true);
             else if(savedPage) showPage(savedTitle, savedPage, true);
         };
+
+        const qaChatItems = [
+            {
+                q: "مامۆستا ل کیش مزگەفتێ گۆتاران دبێژیت؟",
+                a: "بەرسڤ: ل باژێڕێ زاخۆ، تاخێ فرقێ، ل مزگەفتا فتاح گۆیی، ل سەر جادا پانزینخانا پرا زێڕین."
+            },
+            {
+                q: "پەیوەندی کرن ب مامۆستای؟",
+                a: "ژمارا مامۆستای: <a href=\"tel:07514702187\" dir=\"ltr\">07514702187</a><br>تێلێگرام: <a href=\"https://t.me/mela_yaqop_sendi\" target=\"_blank\" rel=\"noopener noreferrer\">https://t.me/mela_yaqop_sendi</a><br>ئینستاگرام: <a href=\"https://www.instagram.com/mela_yaqob_sndi?fqnt=MW5hajg1Y203bmV3aA==\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.instagram.com/mela_yaqob_sndi</a>"
+            },
+            {
+                q: "زێدەتر؟",
+                a: "ژبۆ زانیاریێن زێدەتر یان پرسیار کرنێ، تو دشێی ب ڕێکا ئەوان ئەکاونتان پەیوەندیێ ب مامۆستای بکەی، یان ب ڕێکا ڤی وێبسایتی ل خالا دووماهیێ پێشنیار و پرسیارا خۆ بگەهینیە مە.<br><button type=\"button\" class=\"chat-link-btn\" onclick=\"goToSuggestions()\">چوون بۆ پێشنیار و ئاریشە</button>"
+            }
+        ];
+
+        let qaBusy = false;
+
+        function askQaChat(index) {
+            const item = qaChatItems[index];
+            const thread = document.getElementById('qa-thread-' + index);
+            const log = document.getElementById('qa-chat-log');
+            if (!item || !thread || !log || qaBusy) return;
+            qaBusy = true;
+
+            const existingReply = thread.querySelector('.chat-bot');
+            if (existingReply) existingReply.remove();
+
+            const tick = thread.querySelector('.msg-tick');
+            if (tick) {
+                tick.textContent = '✓';
+                tick.classList.remove('seen');
+            }
+
+            setTimeout(() => {
+                if (tick) {
+                    tick.textContent = '✓✓';
+                    tick.classList.add('seen');
+                }
+            }, 350);
+
+            const typingBubble = document.createElement('div');
+            typingBubble.className = 'chat-msg chat-bot';
+            typingBubble.innerHTML = `یێ دنڤێسیت <span class="typing-dots"><span></span><span></span><span></span></span>`;
+            thread.appendChild(typingBubble);
+            log.scrollTop = thread.offsetTop - 20;
+
+            setTimeout(() => {
+                typingBubble.remove();
+                const botBubble = document.createElement('div');
+                botBubble.className = 'chat-msg chat-bot';
+                botBubble.innerHTML = item.a;
+                thread.appendChild(botBubble);
+                qaBusy = false;
+            }, 1100);
+        }
+
+        function goToSuggestions() {
+            goBack();
+            setTimeout(() => {
+                const box = document.getElementById('suggestions-box');
+                if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+        }
 
         function toggleModal(show) {
             document.getElementById('noticeModal').style.display = show ? 'flex' : 'none';
@@ -330,8 +423,8 @@
                 { uid:'v80', name:'گۆتارا ئەینیێ: دنیایێ دا بەرێ خوە بدە بن خوەدا نە سەر خوە دا', id:'1dtrTq_YJg8' },
                 { uid:'v79', name:'گۆتارا ئەینیێ: ئەنجامێن ڕەقبوونا دلی', id:'hdm6iUgLO5Y' },
                 { uid:'v78', name:'گۆتارا ئەینیێ: مەترسییا نەزانینێ دديني دا', id:'1YMQ-aBva5M' },
-                { uid:'v77', name:'گوتارا ئەینیێ: قياس دناف بەرا حەژێ كرنا مە و ئويا صحابيان بۆ پێغەمبەری ﷺ', id:'oqFUQJGvomc' },
-                { uid:'v76', name:'گوتارا ئەینیێ: رەحما ئیسلامێ دگەل یێت نە موسلمان', id:'5MkX_rwyW9U' },
+                { uid:'v77', name:'گۆتارا ئەینیێ: قياس دناف بەرا حەژێ كرنا مە و ئويا صحابيان بۆ پێغەمبەری ﷺ', id:'oqFUQJGvomc' },
+                { uid:'v76', name:'گۆتارا ئەینیێ: رەحما ئیسلامێ دگەل یێت نە موسلمان', id:'5MkX_rwyW9U' },
                 { uid:'v75', name:'حیجاب و نیقاب د ناڤبەرا فەرمانا خودێ و هێرشێن فکری', id:'3AB0_ydoPdw' },
                 { uid:'v74', name:'بەلآڤ كرنا عەيب و خەلەتیێن خەلکی', id:'rd_SOO5WjeM' },
                 { uid:'v73', name:'چاوه رامبەر نەخۆشین ژیانی ب راوەستین', id:'HAVjd_jNMUM' },
@@ -455,7 +548,7 @@
                 { text: "«أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ».", info: "سەد جاران د ڕۆژێ دا دهێتە خویندن" }
             ],
             'evening': [
-                { text: "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ\n«اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۚ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۚ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۚ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ».", info: "ئێک جار دهێتە خویندن" },
+                { text: "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ\n«اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۚ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۚ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۚ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ».", info: "ئێک جار دهێتە خویندن" },
                 { text: "«أَعُوذُ بِکَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ».", info: "سێ جاران دهێتە خویندن" },
                 { text: "«اللَّهُمَّ إِنِّي أَسْأَلُکَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ».", info: "ئێک جار دهێتە خویندن" },
                 { text: "«اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِکَ فَمِنْکَ وَحْدَکَ لَا شَرِیکَ لَکَ، فَلَکَ الْحَمْدُ وَلَکَ الشُّکْرُ».", info: "ئێک جار دهێتە خویندن" }
@@ -635,12 +728,14 @@
             document.getElementById('page-one').style.display = 'none'; document.getElementById('page-two').style.display = 'block';
             document.getElementById('title-display').innerText = title; 
             document.getElementById('searchInput').value = '';
-            document.getElementById('searchInput').style.display = (cat==='azkar' || cat==='namaz' || cat==='sunnah') ? 'none' : 'block';
+            document.getElementById('searchInput').style.display = (cat==='azkar' || cat==='namaz' || cat==='sunnah' || cat==='qa') ? 'none' : 'block';
             const drop = document.getElementById('filter-dropdown'); 
-            document.getElementById('filter-btn-wrapper').style.display = (cat === 'videos' || cat==='azkar' || cat==='namaz' || cat==='sunnah' || cat==='names') ? 'none' : 'flex';
+            document.getElementById('filter-btn-wrapper').style.display = (cat === 'videos' || cat==='azkar' || cat==='namaz' || cat==='sunnah' || cat==='names' || cat==='qa') ? 'none' : 'flex';
             
             if(cat==='names') {
                 renderNames();
+            } else if(cat==='qa') {
+                renderQa();
             } else if(cat==='quran') {
                 document.getElementById('filter-btn-text').innerText = 'قورئانخوێن';
                 drop.innerHTML = `<div onclick="selectQari('https://server12.mp3quran.net/maher/', 'ماهر المعيقلي')">ماهر المعيقلي</div><div onclick="selectQari('https://server11.mp3quran.net/yasser/', 'ياسر الدوسري')">ياسر الدوسري</div><div onclick="selectQari('https://server8.mp3quran.net/lhdan/', 'محمد اللحيدان')">محمد اللحيدان</div><div onclick="selectQari('https://server8.mp3quran.net/afs/', 'مشاري العفاسي')">مشاري العفاسي</div><div onclick="selectQari('https://server11.mp3quran.net/sds/', 'عبدالرحمن السديس')">عبدالرحمن السديس</div><div onclick="selectQari('https://server7.mp3quran.net/s_gmd/', 'سعد الغامدي')">سعد الغامدي</div><div onclick="selectQari('https://server10.mp3quran.net/ajm/', 'أحمد العجمي')">أحمد العجمي</div>`;
@@ -659,6 +754,26 @@
                 renderList('videos');
             }
             if(!isRefresh) window.scrollTo(0,0);
+        }
+
+        function renderQa() {
+            qaBusy = false;
+            document.getElementById('display-selected-name').style.display = 'none';
+            document.getElementById('items-list').innerHTML = `
+                <div class="chat-box" id="qa-chat-log">
+                    <div class="chat-msg chat-bot">
+                        هندەک پرسیار و بەرسڤ دەربارەی مامۆستا مەلا یەعقوب سندی؛ بتنێ کلیکێ ل پرسیارا خۆ بکە دێ بەرسڤ ل بن دا بۆ تە هێت.
+                    </div>
+                    ${qaChatItems.map((item, idx) => `
+                        <div class="chat-thread" id="qa-thread-${idx}">
+                            <div class="chat-msg chat-user" onclick="askQaChat(${idx})">
+                                <div>${item.q}</div>
+                                <div class="chat-meta"><span class="msg-tick">✓</span></div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
         }
 
         function renderNames() {
@@ -845,3 +960,4 @@
     </script>
 </body>
 </html>
+
